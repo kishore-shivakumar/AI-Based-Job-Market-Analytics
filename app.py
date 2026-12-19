@@ -93,3 +93,32 @@ st.plotly_chart(fig3, use_container_width=True)
 # Job data
 st.subheader("Job Posting Details")
 st.dataframe(filtered_df.head(100), use_container_width=True)
+
+# Skills Analysis
+st.subheader("Top 10 In-Demand Skills")
+
+skills = (
+    filtered_df["skills"]
+    .dropna()
+    .str.split(r"[,;|]")
+    .explode()
+    .str.strip()
+    .str.lower()
+)
+
+skills = skills[skills != ""]
+
+top_skills = skills.value_counts().head(10)
+
+fig_skills = px.bar(
+    x=top_skills.values,
+    y=top_skills.index,
+    orientation="h",
+    title="Top 10 In-Demand Skills",
+    labels={
+        "x": "Number of Job Postings",
+        "y": "Skills"
+    }
+)
+
+st.plotly_chart(fig_skills, use_container_width=True)
