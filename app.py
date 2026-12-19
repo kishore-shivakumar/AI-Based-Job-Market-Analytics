@@ -153,3 +153,30 @@ fig_role = px.bar(
 )
 
 st.plotly_chart(fig_role, use_container_width=True)
+
+# Experience Analysis
+st.subheader("Experience vs Average Salary")
+
+experience_df = filtered_df.dropna(
+    subset=["experience_years", "salary_annual_usd"]
+)
+
+experience_salary = (
+    experience_df.groupby("experience_years")
+    ["salary_annual_usd"]
+    .mean()
+    .reset_index()
+)
+
+fig_exp = px.bar(
+    experience_salary,
+    x="experience_years",
+    y="salary_annual_usd",
+    title="Average Salary by Experience",
+    labels={
+        "experience_years": "Experience (Years)",
+        "salary_annual_usd": "Average Salary (USD)"
+    }
+)
+
+st.plotly_chart(fig_exp, use_container_width=True)
