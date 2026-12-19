@@ -122,3 +122,34 @@ fig_skills = px.bar(
 )
 
 st.plotly_chart(fig_skills, use_container_width=True)
+
+# Salary by Job Role
+st.subheader("Average Salary by Job Role")
+
+role_salary = filtered_df.dropna(
+    subset=["salary_annual_usd"]
+)
+
+role_salary = role_salary[
+    role_salary["role"].notna() &
+    (role_salary["role"] != "")
+]
+
+avg_role_salary = (
+    role_salary.groupby("role")["salary_annual_usd"]
+    .mean()
+    .sort_values(ascending=False)
+    .head(10)
+)
+
+fig_role = px.bar(
+    x=avg_role_salary.index,
+    y=avg_role_salary.values,
+    title="Top 10 Job Roles by Average Salary",
+    labels={
+        "x": "Job Role",
+        "y": "Average Annual Salary (USD)"
+    }
+)
+
+st.plotly_chart(fig_role, use_container_width=True)
